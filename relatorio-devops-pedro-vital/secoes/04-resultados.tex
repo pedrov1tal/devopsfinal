@@ -1,0 +1,17 @@
+\section{Resultados}
+
+\begin{table}[H]
+\centering
+\caption{Resumo das verificações realizadas}
+\begin{tabular}{@{}lp{.70\linewidth}@{}}
+\toprule
+Ferramenta & Resultado observado \\
+\midrule
+Vagrant & VM Rocky Linux em execução e Apache acessível em \texttt{127.0.0.1:8080} com HTTP 200. \\
+Git & Branch \texttt{docs/uso} integrada à \texttt{main}; diretório de trabalho limpo. \\
+Ansible & Retorno \texttt{pong}; playbook com \texttt{failed=0} e arquivo web publicado. \\
+SonarQube & Análise enviada com sucesso e Quality Gate aprovado. \\
+Jenkins & Build, teste e arquivamento concluídos; \texttt{resultado.txt} publicado. \\
+\bottomrule
+\end{tabular}
+\end{table}

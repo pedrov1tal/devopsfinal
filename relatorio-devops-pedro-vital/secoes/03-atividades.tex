@@ -1,0 +1,90 @@
+\section{Descrição das atividades práticas}
+
+\newcommand{\evidencia}[2]{\begin{figure}[H]\centering\includegraphics[width=.93\linewidth]{#1}\caption{#2}\end{figure}}
+
+\subsection{Vagrant}
+O objetivo foi criar uma VM reproduzível e publicar uma página web. No Windows, com Vagrant e VirtualBox, o \texttt{Vagrantfile} definiu a box \texttt{generic/rocky9}, o provisionamento do Apache e o encaminhamento da porta 80 da VM para \texttt{127.0.0.1:8080}. Uma rede privada em \texttt{192.168.56.10} foi acrescentada para o acesso posterior pelo Ansible.
+
+\begin{lstlisting}
+vagrant validate
+vagrant up --provider=virtualbox
+vagrant status
+curl.exe -I http://127.0.0.1:8080/
+\end{lstlisting}
+
+O arquivo foi validado, a VM ficou em execução e o Apache respondeu HTTP 200. A página também foi aberta pelo navegador.
+
+\evidencia{1.png}{Validação do Vagrantfile e início da máquina virtual.}
+\evidencia{2.png}{VM em execução no VirtualBox.}
+\evidencia{4.png}{Resposta HTTP 200 do Apache.}
+\evidencia{3.png}{Página publicada pela VM Rocky Linux.}
+\clearpage
+
+\subsection{Git}
+O objetivo foi registrar alterações e integrar uma branch. No repositório local, criei o \texttt{README.md}, realizei um commit inicial, criei a branch \texttt{docs/uso} e a integrei à \texttt{main}.
+
+\begin{lstlisting}
+git init -b main
+git config user.name "Pedro Vital"
+git add README.md
+git commit -m "Adiciona README inicial"
+git switch -c docs/uso
+git commit -m "Documenta o objetivo do laboratorio"
+git switch main
+git merge --no-ff docs/uso -m "Integra documentacao de uso"
+git log --oneline --graph --all
+git status --short --branch
+\end{lstlisting}
+
+O gráfico confirmou o merge e o estado final indicou que não havia alterações pendentes.
+
+\evidencia{5.png}{Histórico Git com branch de documentação e merge.}
+\evidencia{6.png}{Diretório de trabalho limpo na branch principal.}
+\clearpage
+
+\subsection{Ansible}
+O objetivo foi automatizar a configuração da VM Rocky a partir do Ubuntu WSL. O Ansible Core 2.20.1 foi usado como controlador. O inventário acessou o IP privado \texttt{192.168.56.10} com o usuário \texttt{vagrant} e a chave SSH gerada pelo Vagrant. O playbook garantiu o Apache ativo e publicou \texttt{/var/www/html/ansible.txt}.
+
+\begin{lstlisting}
+ansible vagrant -i inventory.ini -m ping
+ansible-playbook --syntax-check -i inventory.ini playbook.yml
+ansible-playbook -i inventory.ini playbook.yml
+curl.exe http://127.0.0.1:8080/ansible.txt
+\end{lstlisting}
+
+O teste respondeu \texttt{pong}; o playbook finalizou com uma alteração, zero máquinas inacessíveis e zero falhas. O arquivo criado foi validado por HTTP.
+
+\evidencia{7.png}{Versão do Ansible no controlador Ubuntu WSL.}
+\evidencia{8.png}{Teste de conectividade Ansible com retorno \texttt{pong}.}
+\evidencia{9.png}{Playbook concluído com \texttt{failed=0}.}
+\evidencia{10.png}{Arquivo publicado pelo Ansible e acessado pelo hospedeiro.}
+\clearpage
+
+\subsection{SonarQube}
+O objetivo foi executar análise estática do projeto Node.js \textit{Lab CRUD Alunos - Pedro Vital}. O SonarQube Community foi executado localmente em Docker na porta 9000 \cite{sonarDocs}. O arquivo \texttt{sonar-project.properties} definiu a chave \texttt{lab-crud-alunos-pedro-vital}, as fontes \texttt{src} e \texttt{public}, os testes e as exclusões.
+
+\begin{lstlisting}
+docker run -d --name devops-sonarqube -p 127.0.0.1:9000:9000 sonarqube:community
+npm install
+npm test
+npx --yes @sonar/scan
+\end{lstlisting}
+
+Os quatro testes do projeto foram aprovados. O scanner concluiu a análise com sucesso. O painel exibiu 319 linhas de código, duas ocorrências, 0,0\% de duplicação, 0,0\% de cobertura registrada e Quality Gate aprovado.
+
+\evidencia{11.png}{Conclusão bem-sucedida da análise pelo SonarScanner.}
+\evidencia{12.png}{Painel do SonarQube com Quality Gate aprovado.}
+\clearpage
+
+\subsection{Jenkins}
+O objetivo foi automatizar geração, teste e arquivamento de um artefato. O Jenkins LTS com JDK 21 foi executado em Docker na porta 8081 \cite{jenkinsDocs}. O job Pipeline \texttt{lab-devops-pedro-vital} possui três estágios: \textit{Build}, que cria \texttt{dist/resultado.txt}; \textit{Teste}, que valida o conteúdo com \texttt{grep}; e \textit{Arquivar}, que publica o arquivo.
+
+\begin{lstlisting}
+docker run -d --name devops-jenkins -p 127.0.0.1:8081:8080 -v devops-jenkins-home:/var/jenkins_home jenkins/jenkins:lts-jdk21
+\end{lstlisting}
+
+O build \texttt{\#1} concluiu os três estágios em cerca de 3,1 segundos, com \texttt{Finished: SUCCESS}. O arquivo \texttt{resultado.txt} foi arquivado na execução.
+
+\evidencia{14.png}{Estágios Build, Teste e Arquivar concluídos com sucesso.}
+\evidencia{13.png}{Console da pipeline finalizado com \texttt{Finished: SUCCESS}.}
+\evidencia{15.png}{Artefato \texttt{resultado.txt} publicado pelo Jenkins.}

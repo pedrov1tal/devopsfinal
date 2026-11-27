@@ -1,0 +1,7 @@
+\section{Conclusão e reflexão individual}
+
+As práticas mostraram que DevOps depende da integração entre ferramentas e não apenas do uso isolado de cada uma. O Vagrant tornou o ambiente reproduzível; o Git registrou e organizou as alterações; o Ansible aplicou configuração remota de forma repetível; o SonarQube ofereceu retorno sobre a qualidade do código; e o Jenkins automatizou uma sequência de build, teste e arquivamento.
+
+A maior dificuldade foi configurar a comunicação entre o Ubuntu WSL e a máquina criada pelo Vagrant. A investigação do erro mostrou a diferença entre porta encaminhada e rede privada, além da importância de testar rede, SSH e autenticação antes da tarefa automatizada. Essa experiência reforçou que a automação facilita a repetição e também torna a solução de falhas mais rastreável.
+
+Em um contexto profissional, usaria Git para código e configurações, Ansible para servidores, e Jenkins para executar testes e análises a cada integração. O SonarQube apoiaria decisões de qualidade antes da entrega. Esse fluxo de CI/CD reduz tarefas manuais e aumenta a confiança no processo de entrega.

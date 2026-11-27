@@ -1,0 +1,84 @@
+\documentclass[12pt,a4paper]{article}
+
+\newcommand{\instituicao}{Centro Universitário Senac-RS}
+\newcommand{\campus}{Campus Pelotas}
+\newcommand{\curso}{Análise e Desenvolvimento de Sistemas}
+\newcommand{\disciplina}{Fundamentos de DevOps}
+\newcommand{\professor}{Augusto Muniz}
+\newcommand{\aluno}{Pedro Vital}
+\newcommand{\turma}{[preencher turma]}
+\newcommand{\titulorelatorio}{Relatório Final de Fundamentos de DevOps}
+\newcommand{\subtitulorelatorio}{Práticas de automação, versionamento e integração contínua}
+\newcommand{\cidade}{Pelotas}
+\newcommand{\anorelatorio}{2026}
+
+\input{configuracoes}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\large\textbf{\instituicao}}\\
+{\large\campus}\\[1cm]
+{\large\curso}\\
+{\large\disciplina}\\[2.5cm]
+{\large\textbf{\aluno}}\\[3cm]
+{\Large\textbf{\titulorelatorio}\par}
+\vspace{0.5cm}
+{\large\subtitulorelatorio\par}
+\vfill
+{\large\cidade}\\
+{\large\anorelatorio}
+\end{center}
+\end{titlepage}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\large\textbf{\aluno}}\\[3cm]
+{\Large\textbf{\titulorelatorio}\par}
+\vspace{0.5cm}
+{\large\subtitulorelatorio\par}
+\end{center}
+\vspace{3cm}
+\begin{flushright}
+\begin{minipage}{0.55\textwidth}
+Relatório apresentado à disciplina de \disciplina, do curso de \curso, do \instituicao{} -- \campus.
+\vspace{0.5cm}
+
+Professor(a): \professor
+\vspace{0.3cm}
+
+Turma: \turma
+\end{minipage}
+\end{flushright}
+\vfill
+\begin{center}
+{\large\cidade}\\
+{\large\anorelatorio}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}
+\input{secoes/01-introducao}
+\input{secoes/02-objetivos}
+\input{secoes/03-atividades}
+\input{secoes/04-resultados}
+\input{secoes/05-dificuldades}
+\input{secoes/06-conclusao}
+\input{secoes/07-configuracoes}
+
+\clearpage
+\addcontentsline{toc}{section}{Referências}
+\bibliographystyle{apalike}
+\bibliography{referencias}
+\end{document}

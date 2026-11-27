@@ -1,0 +1,7 @@
+\section{Dificuldades e soluções}
+
+\paragraph{Conexão do Ansible.} A primeira conexão do WSL com a porta SSH encaminhada pelo Vagrant retornou \textit{connection refused}. A porta 2222 era acessível apenas no Windows. A solução foi adicionar uma rede privada em \texttt{192.168.56.10} ao \texttt{Vagrantfile}, executar \texttt{vagrant reload} e apontar o inventário para esse endereço. Na primeira conexão também houve verificação de chave SSH; por se tratar de uma VM local de laboratório, a confirmação foi desabilitada somente no inventário. Depois disso, o módulo \texttt{ping} retornou \texttt{pong}.
+
+\paragraph{Análise SonarQube.} A primeira execução do scanner ocorreu fora da pasta do projeto e retornou que \texttt{sonar.projectKey} era obrigatório. O arquivo \texttt{sonar-project.properties} não havia sido localizado. A análise foi repetida dentro da pasta \texttt{sonarqube-node-crud} e concluída com sucesso.
+
+\paragraph{Segurança do token.} Um token chegou a ser exposto no texto do prompt durante a configuração. Ele foi revogado imediatamente e substituído. Nas execuções posteriores, o token foi lido como \texttt{SecureString}, usado apenas na variável de ambiente \texttt{SONAR_TOKEN} e removido ao fim da análise.

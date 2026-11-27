@@ -1,0 +1,8 @@
+.env
+*.pem
+*.key
+secrets.yml
+vault-password*
+evidencias/**/*.png
+evidencias/**/*.jpg
+evidencias/**/*.jpeg

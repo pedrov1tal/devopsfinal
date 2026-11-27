@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                sh '''
+                    mkdir -p dist
+                    printf '%s\n' 'Laboratorio DevOps - Pedro Vital' > dist/resultado.txt
+                '''
+            }
+        }
+
+        stage('Teste') {
+            steps {
+                sh "grep -Fxq 'Laboratorio DevOps - Pedro Vital' dist/resultado.txt"
+            }
+        }
+
+        stage('Arquivar') {
+            steps {
+                archiveArtifacts artifacts: 'dist/resultado.txt', fingerprint: true
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+---
+- name: Configura servidor web Rocky Linux
+  hosts: vagrant
+  become: true
+  tasks:
+    - name: Garante que o Apache esteja ativo
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+    - name: Publica arquivo de evidencia
+      ansible.builtin.copy:
+        dest: /var/www/html/ansible.txt
+        content: "Servidor configurado por Ansible - Pedro Vital\n"
+        owner: root
+        group: root
+        mode: "0644"
